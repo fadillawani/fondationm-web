@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { errorMessage } from '../../../api/errors'
 import { PATHS } from '../../../auth/roles'
 import { PageTitle } from '../../../components/layout/PageTitle'
@@ -120,6 +120,13 @@ export function DashboardPage() {
         />
         <PeriodTabs value={kind} onChange={choosePeriod} panelId={PANEL_ID} />
       </div>
+      {/* « Impact des rencontres » n'est pas dans la navigation basse (5 entrées) : lien sur mobile (F16). */}
+      <Link
+        to={PATHS.foundationImpact}
+        className="inline-flex min-h-touch items-center gap-2 self-start rounded-button border-2 border-ink bg-surface px-4 text-[15px] font-extrabold text-ink lg:hidden"
+      >
+        Voir l’impact par rencontre
+      </Link>
 
       <section aria-labelledby="a-faire" className="flex flex-col gap-2 lg:gap-3">
         <h2 id="a-faire" className="text-[19px] uppercase lg:text-[22px]">
@@ -152,7 +159,7 @@ export function DashboardPage() {
           ) : meetings.isError ? (
             <ErrorState message={errorMessage(meetings.error)} onRetry={() => void meetings.refetch()} retrying={meetings.isFetching} />
           ) : (
-            <MeetingsChart buckets={meetingBuckets(meetingItems ?? [], period, now)} kind={kind} />
+            <MeetingsChart buckets={meetingBuckets(meetingItems ?? [], period, now)} />
           )}
           {indicators.data && <StatusBars byStatus={indicators.data.byStatus} />}
         </div>

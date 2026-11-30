@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../../lib/referenceData'
 import { cn } from '../../lib/cn'
 import { Card } from '../ui/Card'
+import type { BrandTone } from './BrandLogo'
 import { Logo } from './Logo'
 
 export type AuthTone = 'terra' | 'orange'
@@ -17,9 +18,11 @@ interface AuthSplitLayoutProps {
   children: ReactNode
 }
 
-const TONES: Record<AuthTone, { aside: string; accent: string; body: string; step: string; link: string }> = {
+const TONES: Record<AuthTone, { aside: string; accent: string; body: string; step: string; link: string; brand: BrandTone; focus: string }> = {
   terra: {
     aside: 'bg-terra',
+    brand: 'white',
+    focus: 'focus-visible:outline-white',
     accent: 'text-cream-soft',
     body: 'text-white',
     step: 'bg-indigo text-cream',
@@ -27,6 +30,8 @@ const TONES: Record<AuthTone, { aside: string; accent: string; body: string; ste
   },
   orange: {
     aside: 'bg-orange',
+    brand: 'ink',
+    focus: 'focus-visible:outline-ink',
     accent: 'text-ink',
     body: 'text-ink',
     step: 'bg-ink text-cream',
@@ -54,7 +59,7 @@ export function AuthSplitLayout({
           colors.aside,
         )}
       >
-        <Logo className={cn('text-2xl md:text-[32px]', colors.accent)} />
+        <Logo tone={colors.brand} className="h-9 md:h-12" to="/" focusClassName={colors.focus} />
         <div className="mt-4 flex flex-col gap-3 md:mt-0 md:gap-5 md:py-8">
           <p className={cn('hidden text-xs font-black uppercase tracking-[0.12em] md:block', colors.accent)}>
             {eyebrow}

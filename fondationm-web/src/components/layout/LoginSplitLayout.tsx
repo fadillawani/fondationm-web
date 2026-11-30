@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
+import type { BrandTone } from './BrandLogo'
 import { Logo } from './Logo'
 
 export type LoginTone = 'terra' | 'green' | 'yellow'
@@ -8,10 +9,10 @@ export type LoginTone = 'terra' | 'green' | 'yellow'
  * Colonnes des connexions Fondation (W3, terracotta), donateur (W4, vert) et élève (W5, jaune).
  * Sur terracotta, la crème est `#FFF0C4` (4,60:1) au lieu de `#FDE7A6` (4,26:1, décision 10).
  */
-const TONES: Record<LoginTone, { aside: string; accent: string; body: string; note: string }> = {
-  terra: { aside: 'bg-terra', accent: 'text-cream-soft', body: 'text-white', note: 'font-bold text-cream-soft' },
-  green: { aside: 'bg-green', accent: 'text-cream', body: 'text-white', note: 'font-bold text-cream' },
-  yellow: { aside: 'bg-yellow', accent: 'text-ink', body: 'text-ink', note: 'font-extrabold text-ink' },
+const TONES: Record<LoginTone, { aside: string; accent: string; body: string; note: string; brand: BrandTone; focus: string }> = {
+  terra: { aside: 'bg-terra', accent: 'text-cream-soft', body: 'text-white', note: 'font-bold text-cream-soft', brand: 'white', focus: 'focus-visible:outline-white' },
+  green: { aside: 'bg-green', accent: 'text-cream', body: 'text-white', note: 'font-bold text-cream', brand: 'white', focus: 'focus-visible:outline-white' },
+  yellow: { aside: 'bg-yellow', accent: 'text-ink', body: 'text-ink', note: 'font-extrabold text-ink', brand: 'ink', focus: 'focus-visible:outline-ink' },
 }
 
 interface LoginSplitLayoutProps {
@@ -42,7 +43,7 @@ export function LoginSplitLayout({ tone, eyebrow, title, intro, mobileIntro, ext
           colors.aside,
         )}
       >
-        <Logo className={cn('text-[28px] md:text-[32px]', colors.accent)} />
+        <Logo tone={colors.brand} className="h-9 md:h-12" to="/" focusClassName={colors.focus} />
         <div className="flex max-w-[480px] flex-col gap-4">
           <p className={cn('text-xs font-black uppercase tracking-[0.12em]', colors.accent)}>{eyebrow}</p>
           <p

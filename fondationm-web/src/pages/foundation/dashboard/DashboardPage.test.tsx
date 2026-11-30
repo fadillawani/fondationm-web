@@ -158,6 +158,24 @@ describe('Tableau de bord (Fondation)', () => {
     expect(status.getAllByRole('link')).toHaveLength(5)
   })
 
+  it('montre les 12 mois en vue « Cette année » (tableau de repli à 12 lignes) et le lien mobile vers l’impact (F16)', async () => {
+    setup()
+    const { user } = renderApp('/fondation/tableau-de-bord?periode=annee', { token: true })
+
+    const chart = await screen.findByRole('img', { name: /^Rencontres par mois : janvier 0, février 0, / })
+    expect(chart.getAttribute('aria-label')).toContain('novembre 5 (1 réalisée, 4 prévues), décembre 0')
+    expect(screen.getByRole('heading', { name: 'Rencontres par mois' })).toBeInTheDocument()
+    expect(screen.queryByText(/par trimestre/)).not.toBeInTheDocument()
+    const table = within(screen.getByRole('table'))
+    expect(table.getAllByRole('rowheader').map((cell) => cell.textContent)).toHaveLength(12)
+    expect(table.getByRole('columnheader', { name: 'Mois' })).toBeInTheDocument()
+
+    const link = screen.getByRole('link', { name: 'Voir l’impact par rencontre' })
+    expect(link).toHaveAttribute('href', '/fondation/impact')
+    await user.click(link)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Impact des rencontres' })).toBeInTheDocument()
+  })
+
   it('cite le retour publié le plus récent avec un commentaire', async () => {
     setup({
       feedbacks: [

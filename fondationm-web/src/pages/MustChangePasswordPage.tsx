@@ -8,7 +8,7 @@ export function MustChangePasswordPage() {
   const logout = useLogout()
 
   return (
-    <CenteredLayout>
+    <CenteredLayout homeLink={false}>
       <Card className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <h1 className="text-[32px] leading-tight">Choisissez votre mot de passe</h1>

@@ -18,6 +18,8 @@ export const PATHS = {
   foundationRequests: '/fondation/demandes',
   foundationMeetings: '/fondation/rencontres',
   foundationFeedbacks: '/fondation/retours',
+  /** Impact des rencontres (F16) : chiffres des retours, réservés à la Fondation. */
+  foundationImpact: '/fondation/impact',
   speakerAgenda: '/intervenant/agenda',
   speakerRequests: '/intervenant/demandes',
   speakerImpact: '/intervenant/impact',
@@ -43,6 +45,11 @@ export function feedbackFormPath(role: 'school' | 'speaker', meetingId: string):
 /** Retours d'une rencontre dans l'espace Fondation (onglet « Tous » : la rencontre y est toujours). */
 export function foundationFeedbackPath(meetingId: string): string {
   return `${PATHS.foundationFeedbacks}?onglet=tous&rencontre=${encodeURIComponent(meetingId)}`
+}
+
+/** Fiche d'impact d'une rencontre (F16.1) ; `search` garde la période et les filtres de la liste. */
+export function foundationImpactPath(meetingId: string, search = ''): string {
+  return `${PATHS.foundationImpact}/${encodeURIComponent(meetingId)}${search}`
 }
 
 /** Demande de rencontre auprès d'un intervenant. */
@@ -87,7 +94,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   STUDENT: 'Élève',
 }
 
-export type NavIcon = 'home' | 'school' | 'dashboard' | 'accounts' | 'requests' | 'meetings' | 'feedbacks' | 'donors'
+export type NavIcon = 'home' | 'school' | 'dashboard' | 'accounts' | 'requests' | 'meetings' | 'feedbacks' | 'donors' | 'impact'
 
 export interface NavItem {
   label: string
@@ -110,7 +117,8 @@ const FOUNDATION_NAV: NavItem[] = [
   { label: 'Demandes de rencontre', short: 'Demandes', icon: 'requests', to: PATHS.foundationRequests, badge: 'awaitingFoundation' },
   { label: 'Rencontres', short: 'Rencontres', icon: 'meetings', to: PATHS.foundationMeetings, badge: 'meetingsToMark' },
   { label: "Retours d'expérience", short: 'Retours', icon: 'feedbacks', to: PATHS.foundationFeedbacks, badge: 'feedbacksToValidate' },
-  // La navigation basse mobile de la maquette n'a que 5 entrées.
+  // La navigation basse mobile de la maquette n'a que 5 entrées : « Impact » est atteint depuis le tableau de bord (F16).
+  { label: 'Impact des rencontres', short: 'Impact', icon: 'impact', mobile: false, to: PATHS.foundationImpact },
   { label: 'Requêtes donateurs', short: 'Requêtes', icon: 'donors', mobile: false, to: PATHS.foundationDonorRequests, badge: 'openDonorRequests' },
 ]
 

@@ -83,13 +83,17 @@ src/
   components/account/ formulaire de changement de mot de passe partagé (obligatoire et « Mon profil »)
   components/layout/  mises en page (barre latérale ≥ 1024 px, navigation basse blanche sur mobile,
                       en-tête de page PageTitle, menu du compte UserMenu, thèmes par persona roleTheme)
+  components/layout/BrandLogo.tsx  logo de la Fondation M (PNG blanc 160 × 112 ; masque encre ou terracotta
+                      sur fond clair) ; Logo.tsx : lien « Fondation M, accueil »
+  assets/             logo-fondation-blanc.avif (source, non affichée) et logo-fondation-blanc-160.png (affiché)
   components/calendar/ calendrier mensuel accessible partagé (MonthTable)
   pages/              connexion, compte en attente / refusé, mot de passe, 404, puis un dossier par espace
     home/             vitrine publique « / » (textes, menu « Se connecter », illustrations SVG,
                       animations légères coupées par prefers-reduced-motion)
     register/         choix du type de compte, inscription établissement et intervenant (schémas Zod)
     status/           frise et récapitulatif de la page d'attente
-    foundation/       espace Fondation : comptes à valider (liste, détail, validation, refus)
+    foundation/       espace Fondation : comptes à valider, demandes, rencontres, tableau de bord (12 mois en vue
+                      année), retours, requêtes donateurs, impact des rencontres (impact/, réservé à la Fondation)
     speaker/          espace intervenant : agenda, créneaux, demandes reçues
     school/           espace établissement : annuaire, carte du réseau, demande de rencontre, mes rencontres,
                       liste des retours d'expérience (feedbacks/)
@@ -129,6 +133,8 @@ src/
 | `/fondation/rencontres` | connecté, validé, rôle FOUNDATION | Rencontres (`?mois=AAAA-MM`, `rencontre={id}`) |
 | `/fondation/requetes` | connecté, validé, rôle FOUNDATION | Requêtes donateurs et comptes donateurs (`?onglet=requetes\|donateurs`, `requete={id}`) |
 | `/fondation/retours` | connecté, validé, rôle FOUNDATION | Retours d'expérience à valider (`?onglet=a-valider\|valides\|tous`, `rencontre={id}`, `partie=ecole\|intervenant`) |
+| `/fondation/impact` | connecté, validé, rôle FOUNDATION seulement | Impact des rencontres : synthèse, graphiques, tableau triable, export CSV et impression (`?periode=trimestre\|annee`, `ville=`, `secteur=`, `tri=`, `ordre=` ; `rencontre={id}` redirige vers la fiche) |
+| `/fondation/impact/{meetingId}` | connecté, validé, rôle FOUNDATION seulement | Fiche d'impact d'une rencontre : graphiques, export CSV d'une ligne, impression (`?periode=`, `ville=`, `secteur=` gardés depuis la liste) |
 | `/intervenant` | connecté, validé, rôle SPEAKER | Redirige vers `/intervenant/agenda` |
 | `/intervenant/agenda` | connecté, validé, rôle SPEAKER | Mon agenda (`?mois=AAAA-MM`) |
 | `/intervenant/demandes` | connecté, validé, rôle SPEAKER | Demandes reçues (`?onglet=`, `page=`, `demande=`) |
