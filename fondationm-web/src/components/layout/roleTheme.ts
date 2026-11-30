@@ -1,3 +1,4 @@
+import type { BrandTone } from './BrandLogo'
 import type { Role } from '../../auth/currentUser'
 
 /**
@@ -8,8 +9,8 @@ import type { Role } from '../../auth/currentUser'
 export interface RoleTheme {
   /** Fond et texte de la barre latérale. */
   surface: string
-  /** Logo « FondationM ». */
-  logo: string
+  /** Logo (F17) : blanc tel quel sur fond foncé, masque encre sur orange et jaune. */
+  brand: BrandTone
   /** Sous-titre du logo (12 px, majuscules) : couleur et graisse. */
   tagline: string
   /** Lien inactif (couleur du texte) et son survol. */
@@ -31,7 +32,7 @@ export interface RoleTheme {
 export const ROLE_THEME: Record<Role, RoleTheme> = {
   SCHOOL: {
     surface: 'bg-indigo text-cream',
-    logo: 'text-cream',
+    brand: 'white',
     tagline: 'font-extrabold text-canvas',
     link: 'text-canvas hover:bg-white/10',
     active: 'bg-terra text-white',
@@ -43,7 +44,7 @@ export const ROLE_THEME: Record<Role, RoleTheme> = {
   },
   SPEAKER: {
     surface: 'bg-orange text-ink',
-    logo: 'text-ink',
+    brand: 'ink',
     tagline: 'font-black text-ink',
     link: 'text-ink hover:bg-ink/10',
     active: 'bg-ink text-cream',
@@ -55,7 +56,7 @@ export const ROLE_THEME: Record<Role, RoleTheme> = {
   },
   FOUNDATION: {
     surface: 'bg-terra text-white',
-    logo: 'text-cream',
+    brand: 'white',
     tagline: 'font-black text-white',
     link: 'text-white hover:bg-white/10',
     active: 'bg-ink text-cream',
@@ -67,7 +68,7 @@ export const ROLE_THEME: Record<Role, RoleTheme> = {
   },
   DONOR: {
     surface: 'bg-green text-white',
-    logo: 'text-cream',
+    brand: 'white',
     tagline: 'font-black text-white',
     link: 'text-white hover:bg-white/10',
     active: 'bg-ink text-cream',
@@ -79,7 +80,7 @@ export const ROLE_THEME: Record<Role, RoleTheme> = {
   },
   STUDENT: {
     surface: 'bg-yellow text-ink',
-    logo: 'text-ink',
+    brand: 'ink',
     tagline: 'font-black text-ink',
     link: 'text-ink hover:bg-ink/10',
     active: 'bg-ink text-cream',

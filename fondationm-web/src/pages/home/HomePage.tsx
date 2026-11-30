@@ -5,6 +5,7 @@ import { buttonClass } from '../../components/ui/styles'
 import { cn } from '../../lib/cn'
 import { HeroBackdrop, HeroIllustration, HomePictogram, WeaveBand, type PictogramName } from './HomeIllustrations'
 import { FOOTER_TEXT, HERO_TEXT, PROJECT_TEXT, SITE_TITLE } from './homeContent'
+import { BrandLogo } from '../../components/layout/BrandLogo'
 import { LoginMenu } from './LoginMenu'
 import { useReveal } from './useReveal'
 
@@ -186,7 +187,7 @@ export function HomePage() {
           <HeroBackdrop className="pointer-events-none absolute -right-16 -top-10 hidden h-[620px] w-[660px] lg:block" />
           <div className={cn(CONTAINER, 'relative grid items-center gap-6 pb-10 pt-4 lg:grid-cols-[1.05fr_1fr] lg:pb-16 lg:pt-10')}>
             <div className="flex flex-col gap-7">
-              <h1 id="accroche" className="text-[40px] leading-[1.05] sm:text-[54px] lg:text-[66px]">
+              <h1 id="accroche" className="max-w-[22ch] text-[length:clamp(32px,calc(26px_+_1.8vw),54px)] leading-[1.12]">
                 <HeroTitle />
               </h1>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -208,7 +209,7 @@ export function HomePage() {
 
         <section id="projet" aria-labelledby="projet-titre" data-reveal className={CONTAINER}>
           <div className="flex flex-col gap-4 rounded-card border-l-[10px] border-terra bg-surface p-6 shadow-card lg:p-10">
-            <h2 id="projet-titre" className="text-3xl lg:text-4xl">
+            <h2 id="projet-titre" className="text-[26px] leading-[1.2] lg:text-4xl">
               Le projet
             </h2>
             <p className="max-w-3xl text-[17px] font-semibold leading-relaxed lg:text-lg">{PROJECT_TEXT}</p>
@@ -216,7 +217,7 @@ export function HomePage() {
         </section>
 
         <section id="comment" aria-labelledby="comment-titre" className={cn(CONTAINER, 'flex flex-col gap-6')}>
-          <h2 id="comment-titre" data-reveal className="text-3xl lg:text-4xl">
+          <h2 id="comment-titre" data-reveal className="text-[26px] leading-[1.2] lg:text-4xl">
             Comment ça marche
           </h2>
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -240,7 +241,7 @@ export function HomePage() {
         <WeaveBand className="mx-auto max-w-6xl" />
 
         <section id="pour-qui" aria-labelledby="pour-qui-titre" className={cn(CONTAINER, 'flex flex-col gap-6')}>
-          <h2 id="pour-qui-titre" data-reveal className="text-3xl lg:text-4xl">
+          <h2 id="pour-qui-titre" data-reveal className="text-[26px] leading-[1.2] lg:text-4xl">
             Pour qui ?
           </h2>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -255,7 +256,10 @@ export function HomePage() {
         <WeaveBand onDark />
         <div className={cn(CONTAINER, 'flex flex-col gap-2 py-8')}>
           <p className="text-[15px] font-semibold">{FOOTER_TEXT}</p>
-          <p className="font-display text-2xl">Fondation M</p>
+          <p className="flex items-center gap-3 font-display text-2xl">
+            <BrandLogo tone="white" className="h-12" decorative />
+            Fondation M
+          </p>
         </div>
       </footer>
     </div>

@@ -27,6 +27,8 @@ export interface FoundationMeeting {
   classTitle: string
   studentCount: number | null
   speakerName: string
+  /** Identifiant du compte de l'intervenant (jointure avec les comptes, F16). */
+  speakerId: string | null
   speakerCity: string
   speakerSkills: string[]
   slotId: string | null
@@ -63,6 +65,7 @@ export function readFoundationMeeting(value: unknown): FoundationMeeting | null 
     classTitle: (schoolClass && text(schoolClass, 'title')) ?? '',
     studentCount: schoolClass ? integer(schoolClass, 'studentCount') : null,
     speakerName: (speaker && text(speaker, 'fullName')) ?? 'Intervenant',
+    speakerId: text(record, 'speakerId') ?? (speaker && text(speaker, 'id')),
     speakerCity: (speaker && text(speaker, 'city')) ?? '',
     speakerSkills: speaker ? textList(speaker, 'skills') : [],
     slotId: (slot && text(slot, 'id')) ?? text(record, 'slotId'),

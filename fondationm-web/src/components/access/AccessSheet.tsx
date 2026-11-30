@@ -1,3 +1,4 @@
+import { BrandLogo } from '../layout/BrandLogo'
 import { createPortal } from 'react-dom'
 import type { SheetContent } from './sheetTypes'
 
@@ -35,7 +36,10 @@ export function PrintSheets({ sheets, footer }: { sheets: readonly (SheetContent
     <div className="fiches-impression hidden bg-white p-8 text-ink print:block">
       {sheets.map((sheet) => (
         <section key={sheet.key} aria-label={`Fiche de ${sheet.name}`} className="flex break-after-page flex-col gap-3">
-          <p className="font-display text-2xl">FondationM</p>
+          <p className="flex items-center gap-3 font-display text-2xl">
+            <BrandLogo tone="ink" className="h-9" decorative />
+            Fondation M
+          </p>
           <SheetBody sheet={sheet} note="" compact />
           <p className="text-sm font-bold">{footer}</p>
         </section>

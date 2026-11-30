@@ -38,7 +38,7 @@ export function RequireAuth() {
 
   if (me.isPending) {
     return (
-      <CenteredLayout>
+      <CenteredLayout homeLink={false}>
         <div className="flex justify-center text-terra">
           <Spinner label="Chargement de votre espace…" size="lg" />
         </div>
@@ -48,7 +48,7 @@ export function RequireAuth() {
 
   if (me.isError) {
     return (
-      <CenteredLayout>
+      <CenteredLayout homeLink={false}>
         <ErrorState
           message={errorMessage(me.error)}
           onRetry={() => void me.refetch()}

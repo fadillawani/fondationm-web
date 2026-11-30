@@ -141,10 +141,16 @@ export function KpiCards({ indicators, kind, completion }: KpiProps) {
 /** Contour 1 px `#4A4A57` sur « Prévues » et « Annulées » : leurs couleurs passent sous 3:1 sur fond clair. */
 const PLANNED = 'bg-[#9DAA3C] border border-muted'
 
-export function MeetingsChart({ buckets, kind }: { buckets: readonly Bucket[]; kind: PeriodKind }) {
+/**
+ * « Rencontres par mois » : 3 barres (trimestre) ou 12 (année, F16). À 12 barres, espacement réduit et initiales des mois
+ * sur mobile (≈ 21 px par barre à 360 px) ; le libellé ARIA et le tableau de repli donnent les mois en entier.
+ */
+export function MeetingsChart({ buckets }: { buckets: readonly Bucket[] }) {
   const max = Math.max(1, ...buckets.map((bucket) => bucket.done + bucket.planned))
   const empty = buckets.every((bucket) => bucket.done + bucket.planned === 0)
-  const title = kind === 'trimestre' ? 'Rencontres par mois' : 'Rencontres par trimestre'
+  const title = 'Rencontres par mois'
+  const dense = buckets.length > 6
+  const gap = dense ? 'gap-1 lg:gap-2' : 'gap-3.5 lg:gap-[18px]'
   return (
     <section aria-labelledby="graphique-rencontres" className="flex min-w-0 flex-col gap-2.5 rounded-[20px] bg-surface p-4 lg:flex-[3_1_460px] lg:gap-3.5 lg:rounded-[22px] lg:p-[22px]">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -166,10 +172,10 @@ export function MeetingsChart({ buckets, kind }: { buckets: readonly Bucket[]; k
         <p className="py-6 text-sm font-bold text-muted">Aucune rencontre sur cette période.</p>
       ) : (
         <>
-          <div role="img" aria-label={chartLabel(buckets, kind)} className="flex h-[140px] items-end gap-3.5 border-b-2 border-line px-1.5 lg:h-[220px] lg:gap-[18px]">
+          <div role="img" aria-label={chartLabel(buckets)} className={cn('flex h-[140px] items-end border-b-2 border-line px-1.5 lg:h-[220px]', gap)}>
             {buckets.map((bucket) => (
-              <div key={bucket.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1 lg:gap-1.5">
-                <span className="text-[13px] font-black lg:text-sm">{bucket.done + bucket.planned}</span>
+              <div key={bucket.longLabel} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1 lg:gap-1.5">
+                <span className={cn('font-black', dense ? 'text-[11px] lg:text-[13px]' : 'text-[13px] lg:text-sm')}>{bucket.done + bucket.planned}</span>
                 <div className="flex w-full max-w-[72px] flex-col overflow-hidden rounded-t-[8px] lg:rounded-t-[10px]" style={{ height: `${((bucket.done + bucket.planned) / max) * 77}%` }}>
                   {bucket.planned > 0 && <div className={PLANNED} style={{ flexGrow: bucket.planned }} />}
                   {bucket.done > 0 && <div className="bg-indigo" style={{ flexGrow: bucket.done }} />}
@@ -177,10 +183,17 @@ export function MeetingsChart({ buckets, kind }: { buckets: readonly Bucket[]; k
               </div>
             ))}
           </div>
-          <div aria-hidden="true" className="flex gap-3.5 px-1.5 lg:gap-[18px]">
+          <div aria-hidden="true" className={cn('flex px-1.5', gap)}>
             {buckets.map((bucket) => (
-              <span key={bucket.label} className="flex-1 text-center text-xs font-extrabold text-muted lg:text-[13px]">
-                {bucket.label}
+              <span key={bucket.longLabel} className="min-w-0 flex-1 text-center text-xs font-extrabold text-muted lg:text-[13px]">
+                {dense ? (
+                  <>
+                    <span className="lg:hidden">{bucket.initial}</span>
+                    <span className="hidden lg:inline">{bucket.label}</span>
+                  </>
+                ) : (
+                  bucket.label
+                )}
               </span>
             ))}
           </div>
@@ -190,7 +203,7 @@ export function MeetingsChart({ buckets, kind }: { buckets: readonly Bucket[]; k
         <caption>{title}</caption>
         <thead>
           <tr>
-            <th scope="col">Période</th>
+            <th scope="col">Mois</th>
             <th scope="col">Réalisées</th>
             <th scope="col">Prévues</th>
             <th scope="col">Total</th>
@@ -198,7 +211,7 @@ export function MeetingsChart({ buckets, kind }: { buckets: readonly Bucket[]; k
         </thead>
         <tbody>
           {buckets.map((bucket) => (
-            <tr key={bucket.label}>
+            <tr key={bucket.longLabel}>
               <th scope="row">{bucket.longLabel}</th>
               <td>{bucket.done}</td>
               <td>{bucket.planned}</td>

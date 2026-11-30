@@ -30,6 +30,9 @@ describe('Jamais de photo côté donateur (F13, décision 130)', () => {
     await screen.findAllByText('Ousmane Diaw')
     if (path === '/donateur/impact') await screen.findByText('Une classe très attentive.')
     if (path === '/donateur/requetes') await screen.findAllByText('Bilan')
-    expect(document.querySelector('img')).toBeNull()
+    // Seule image permise : le logo de la Fondation M (fichier local, F17). Aucune photo, aucune adresse Cloudinary.
+    expect(document.querySelectorAll('img:not(.brand-logo)')).toHaveLength(0)
+    expect(document.querySelector(`img[src*="cloudinary"], img[src="${SECURE_URL}"]`)).toBeNull()
+    for (const logo of document.querySelectorAll('img.brand-logo')) expect(logo.getAttribute('src')).toMatch(/logo-fondation-blanc-160\.png$/)
   })
 })

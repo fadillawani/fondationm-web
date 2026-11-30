@@ -7,6 +7,8 @@ import { AccountsPage } from '../pages/foundation/AccountsPage'
 import { DashboardPage as FoundationDashboardPage } from '../pages/foundation/dashboard/DashboardPage'
 import { DonorRequestsPage } from '../pages/foundation/donors/DonorRequestsPage'
 import { FeedbacksPage as FoundationFeedbacksPage } from '../pages/foundation/feedbacks/FeedbacksPage'
+import { ImpactPage as FoundationImpactPage } from '../pages/foundation/impact/ImpactPage'
+import { ImpactDetailPage as FoundationImpactDetailPage } from '../pages/foundation/impact/ImpactDetailPage'
 import { SchoolFeedbackPage, SpeakerFeedbackPage } from '../pages/feedback/FeedbackFormPage'
 import { SchoolFeedbacksPage } from '../pages/school/feedbacks/SchoolFeedbacksPage'
 import { ImpactPage } from '../pages/speaker/ImpactPage'
@@ -48,6 +50,8 @@ function rolePages(role: Role): RouteObject[] {
       { path: PATHS.foundationRequests, element: <FoundationRequestsPage /> },
       { path: PATHS.foundationMeetings, element: <FoundationMeetingsPage /> },
       { path: PATHS.foundationFeedbacks, element: <FoundationFeedbacksPage /> },
+      { path: PATHS.foundationImpact, element: <FoundationImpactPage /> },
+      { path: `${PATHS.foundationImpact}/:meetingId`, element: <FoundationImpactDetailPage /> },
     ]
   }
   if (role === 'SPEAKER') {

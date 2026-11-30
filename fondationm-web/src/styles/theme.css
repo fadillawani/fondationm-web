@@ -77,6 +77,23 @@
 }
 
 /*
+ * Impact des rencontres (F16.1, décision 162) : graphiques et hachures imprimés tels quels, même si le navigateur
+ * retire d'ordinaire les fonds ; en noir et blanc, plein et hachuré restent distincts.
+ */
+.impact-print,
+.impact-print *,
+.brand-logo {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  thead {
+    display: table-header-group;
+  }
+}
+
+/*
  * Vitrine « / » (F14, décision 147) : animations légères, uniquement sur transform et opacity, toutes coupées par
  * prefers-reduced-motion. L'état par défaut est l'état final : sans JavaScript ou animations réduites, tout est visible.
  */

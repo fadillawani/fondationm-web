@@ -1,5 +1,5 @@
 import { parseIso } from '../../../lib/dateTime'
-import type { Period, PeriodKind } from '../../../lib/period'
+import type { Period } from '../../../lib/period'
 import type { FoundationMeeting } from '../meetings/foundationMeetingsData'
 import { isToMark } from '../meetings/foundationMeetingState'
 
@@ -21,8 +21,11 @@ export function completionRate(meetings: readonly FoundationMeeting[], period: P
 }
 
 export interface Bucket {
+  /** Libellé court (« Nov. »). */
   label: string
-  /** Libellé complet pour le tableau et l'`aria-label` (« novembre », « 2e trimestre »). */
+  /** Initiale du mois, affichée sur mobile quand l'année montre 12 barres (« N »). */
+  initial: string
+  /** Libellé complet pour le tableau et l'`aria-label` (« novembre »). */
   longLabel: string
   done: number
   planned: number
@@ -36,29 +39,20 @@ function capitalize(value: string): string {
 }
 
 /**
- * « Rencontres par mois » : les 3 mois du trimestre, ou les 4 trimestres de l'année. Réalisées = COMPLETED ;
+ * « Rencontres par mois » : les 3 mois du trimestre, ou les 12 mois de l'année civile (F16). Réalisées = COMPLETED ;
  * prévues = PENDING ou CONFIRMED dont le créneau est à venir.
  */
 export function meetingBuckets(meetings: readonly FoundationMeeting[], period: Period, now: Date): Bucket[] {
-  const buckets: Bucket[] =
-    period.kind === 'trimestre'
-      ? [0, 1, 2].map((offset) => {
-          const month = new Date(period.from.getFullYear(), period.from.getMonth() + offset, 1)
-          return { label: capitalize(MONTH_SHORT.format(month)), longLabel: MONTH_LONG.format(month), done: 0, planned: 0 }
-        })
-      : [1, 2, 3, 4].map((quarter) => ({
-          label: `T${quarter}`,
-          longLabel: quarter === 1 ? '1er trimestre' : `${quarter}e trimestre`,
-          done: 0,
-          planned: 0,
-        }))
+  const count = period.kind === 'trimestre' ? 3 : 12
+  const buckets: Bucket[] = Array.from({ length: count }, (_, offset) => {
+    const month = new Date(period.from.getFullYear(), period.from.getMonth() + offset, 1)
+    const long = MONTH_LONG.format(month)
+    return { label: capitalize(MONTH_SHORT.format(month)), initial: long.charAt(0).toLocaleUpperCase('fr-FR'), longLabel: long, done: 0, planned: 0 }
+  })
   for (const meeting of meetings) {
     const start = parseIso(meeting.startAt)
     if (start === null || !inPeriod(meeting, period)) continue
-    const index =
-      period.kind === 'trimestre'
-        ? (start.getFullYear() - period.from.getFullYear()) * 12 + start.getMonth() - period.from.getMonth()
-        : Math.floor(start.getMonth() / 3)
+    const index = (start.getFullYear() - period.from.getFullYear()) * 12 + start.getMonth() - period.from.getMonth()
     const bucket = buckets[index]
     if (bucket === undefined) continue
     if (meeting.status === 'COMPLETED') bucket.done += 1
@@ -68,7 +62,7 @@ export function meetingBuckets(meetings: readonly FoundationMeeting[], period: P
 }
 
 /** Libellé du graphique : « Rencontres par mois : octobre 9 (9 réalisées), novembre 22 (15 réalisées, 7 prévues)… ». */
-export function chartLabel(buckets: readonly Bucket[], kind: PeriodKind): string {
+export function chartLabel(buckets: readonly Bucket[]): string {
   const parts = buckets.map((bucket) => {
     const details = [
       bucket.done > 0 ? `${bucket.done} réalisée${bucket.done > 1 ? 's' : ''}` : null,
@@ -76,7 +70,7 @@ export function chartLabel(buckets: readonly Bucket[], kind: PeriodKind): string
     ].filter(Boolean)
     return `${bucket.longLabel} ${bucket.done + bucket.planned}${details.length > 0 ? ` (${details.join(', ')})` : ''}`
   })
-  return `Rencontres par ${kind === 'trimestre' ? 'mois' : 'trimestre'} : ${parts.join(', ')}`
+  return `Rencontres par mois : ${parts.join(', ')}`
 }
 
 /** Phrase de l'en-tête (somme des cartes « À faire »). */

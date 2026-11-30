@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import { NavLink, Outlet } from 'react-router'
 import { useCurrentUser } from '../../auth/currentUserContext'
 import { useLogout } from '../../auth/hooks'
-import { ROLE_TAGLINE, accountCard, navItemsFor, profilePath, type NavIcon, type NavItem } from '../../auth/roles'
+import { ROLE_HOME, ROLE_TAGLINE, accountCard, navItemsFor, profilePath, type NavIcon, type NavItem } from '../../auth/roles'
 import { cn } from '../../lib/cn'
 import { initialsOf } from '../../lib/initials'
 import { Avatar } from '../ui/Avatar'
@@ -12,12 +12,14 @@ import {
   DashboardIcon,
   DonorsIcon,
   FeedbacksIcon,
+  ImpactIcon,
   HomeIcon,
   LogoutIcon,
   MeetingsIcon,
   RequestsIcon,
   SchoolIcon,
 } from './icons'
+import { Logo } from './Logo'
 import { ROLE_THEME, type RoleTheme } from './roleTheme'
 
 const ICONS: Record<NavIcon, ComponentType<{ className?: string }>> = {
@@ -29,15 +31,29 @@ const ICONS: Record<NavIcon, ComponentType<{ className?: string }>> = {
   meetings: MeetingsIcon,
   feedbacks: FeedbacksIcon,
   donors: DonorsIcon,
+  impact: ImpactIcon,
 }
 
 /** Lien de la barre latérale (maquette : 44 px, padding 0 14, rayon 12, 15 px). */
+/**
+ * Entrée de la barre latérale (décision 156) : 44 px au moins comme la maquette, icône dans une case fixe de 24 px
+ * (libellés alignés), 14 px entre icône et texte, interligne 1,2 et 8 px de marge verticale pour un libellé sur deux
+ * lignes ; pastille à droite, à 8 px du texte.
+ */
 const SIDEBAR_ITEM =
-  'flex min-h-touch items-center gap-3 rounded-[12px] px-3.5 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'
+  'flex min-h-touch items-center gap-3.5 rounded-[12px] px-3.5 py-2 text-[15px] leading-[1.2] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2'
+
+function NavIconBox({ icon: Icon }: { icon: ComponentType<{ className?: string }> }) {
+  return (
+    <span aria-hidden="true" className="inline-flex size-6 shrink-0 items-center justify-center">
+      <Icon className="size-5" />
+    </span>
+  )
+}
 
 /** Entrée de la navigation basse (maquette : 52 px, 11 px ; Fondation 10 px). */
 const BOTTOM_ITEM =
-  'relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-[3px] rounded-[12px] px-0.5 text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink'
+  'relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-[12px] px-0.5 text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink'
 
 function CountBadge({ count, theme, className }: { count: number | undefined; theme: string; className?: string }) {
   if (count === undefined || count === 0) return null
@@ -56,9 +72,9 @@ function SidebarItem({ item, theme, count }: { item: NavItem; theme: RoleTheme; 
   if (item.to === undefined) {
     return (
       <li className={cn(SIDEBAR_ITEM, 'cursor-not-allowed font-extrabold', theme.link)}>
-        <Icon className="size-5" />
-        <span className="flex-1">{item.label}</span>
-        <span className={cn('rounded-pill px-2 py-0.5 text-[11px] font-black uppercase tracking-[0.06em]', theme.soon)}>
+        <NavIconBox icon={Icon} />
+        <span className="min-w-0 flex-1">{item.label}</span>
+        <span className={cn('-ml-1.5 shrink-0 rounded-pill px-2 py-0.5 text-[11px] font-black uppercase tracking-[0.06em]', theme.soon)}>
           Bientôt
         </span>
       </li>
@@ -72,9 +88,9 @@ function SidebarItem({ item, theme, count }: { item: NavItem; theme: RoleTheme; 
           cn(SIDEBAR_ITEM, theme.focus, isActive ? cn('font-black', theme.active) : cn('font-extrabold', theme.link))
         }
       >
-        <Icon className="size-5" />
-        <span className="flex-1">{item.label}</span>{' '}
-        <CountBadge count={count} theme={theme.badge} />
+        <NavIconBox icon={Icon} />
+        <span className="min-w-0 flex-1">{item.label}</span>{' '}
+        <CountBadge count={count} theme={theme.badge} className="-ml-1.5 shrink-0" />
       </NavLink>
     </li>
   )
@@ -103,18 +119,18 @@ export function AppLayout() {
 
       <aside
         className={cn(
-          'hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-sidebar lg:shrink-0 lg:flex-col lg:gap-7 lg:overflow-y-auto lg:px-5 lg:py-7',
+          'hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-sidebar lg:shrink-0 lg:flex-col lg:gap-7 lg:overflow-y-auto lg:px-5 lg:py-7 print:hidden',
           theme.surface,
         )}
       >
-        <div className="flex flex-col gap-0.5">
-          <span className={cn('font-display text-[30px] leading-none', theme.logo)}>FondationM</span>
+        <div className="flex flex-col items-start gap-1.5">
+          <Logo tone={theme.brand} className="h-11" to={ROLE_HOME[user.role]} focusClassName={theme.focus} />
           {tagline && (
             <span className={cn('text-xs uppercase tracking-[0.1em]', theme.tagline)}>{tagline}</span>
           )}
         </div>
         <nav aria-label="Navigation principale" className="flex-1">
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1.5">
             {items.map((item) => (
               <SidebarItem key={item.label} item={item} theme={theme} count={badgeCount(item)} />
             ))}
@@ -169,7 +185,7 @@ export function AppLayout() {
       {mobileItems.length > 0 && (
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-2 pb-[max(22px,env(safe-area-inset-bottom))] pt-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-2 pb-[max(22px,env(safe-area-inset-bottom))] pt-2 lg:hidden print:hidden"
       >
         <ul className="flex">
           {mobileItems.map((item) => {

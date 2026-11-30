@@ -1,5 +1,5 @@
 # État du frontend — Fondation M
-Dernière mise à jour : 26 novembre 2026 — lot F13 (« Mon profil » : informations, mot de passe, photo ou logo ; codes d'erreur du contrat).
+Dernière mise à jour : 30 novembre 2026 — retouche F14.2 (titre du hero de la vitrine plus sobre).
 
 **Source de vérité du design : `docs/maquette/` (fichiers `.dc.html`, voir `docs/maquette/LISEZ-MOI.md`).** Elle prime sur toute consigne écrite, sauf contrainte du backend ou règle d'accessibilité (contraste ≥ 4,5:1), signalées dans ce document.
 ## Avancement
@@ -24,10 +24,15 @@ Dernière mise à jour : 26 novembre 2026 — lot F13 (« Mon profil » : inform
 | F11 | Espace élève : « Mon espace » (W5-E19, mobile déduit), connexion élève vérifiée (W5-E1) ; accueil provisoire retiré | Terminé |
 | F12 | « Mon impact » de l'intervenant (W2-impact) : chiffres calculés côté client, émotions de ses retours | Terminé |
 | F13 | « Mon profil » de chaque espace (sans maquette) : informations, mot de passe, photo de l'intervenant et logo de l'école (Cloudinary) ; avatars partagés ; codes d'erreur du contrat traduits | Terminé |
-| F14+ | Écrans restants à définir | À faire  |
+| F14 | Vitrine publique « Les Tisseurs de Destin » à « / » (sans maquette) : projet, fonctionnement, un accès par profil ; titre et balises Open Graph | Terminé |
+| F16 | Fondation : « Impact des rencontres » (chiffres des retours par rencontre, synthèse, filtres) ; tableau de bord « Cette année » sur 12 mois | Terminé |
+| F16.1 | Impact interactif : fiche d'une rencontre avec graphiques, graphiques d'ensemble, tableau triable, export CSV et impression ; barre latérale réespacée | Terminé |
+| F17 | Logo de la Fondation M partout où la marque s'écrivait (barres latérales, connexions, inscription, pages centrées, statut, fiche d'accès, vitrine, impressions) ; favicon et icône Apple | Terminé |
+| F14.2 | Vitrine : titre du hero plus sobre (taille fluide plafonnée, 22 ch au plus), titres de section harmonisés | Terminé |
+| F18+ | Écrans restants à définir | À faire  |
 
-Vérifications au moment de la livraison de F13 : `npm run build`, `npm run lint` et `npm test`
-(427 tests dans 49 fichiers, deux passages) passent sans erreur ni avertissement.
+Vérifications au moment de la livraison de F14.2 : `npm run build` (dont `tsc -b`), `npm run lint` et `npm test`
+(509 tests, 55 fichiers, deux passages ; 509 tests avant F14.2, aucun test ajouté) passent sans erreur ni avertissement.
 
 Les sections « Ce que Fn livre » décrivent chaque lot à sa livraison. Les entrées et boutons « Bientôt » qu'elles citent
 sont tous devenus des liens depuis (F5 à F10) : il n'en reste aucun dans l'application (décision 106). Les accueils
@@ -58,6 +63,199 @@ provisoires de F0 ont tous été remplacés (le dernier, celui de l'élève, en 
   page. Correctif : `endSession` efface le jeton et annule les requêtes ; `RequireAuth` vide le cache
   quand l'espace connecté se démonte (décision 46). Test ajouté : aucune requête sans jeton après la
   déconnexion depuis l'annuaire.
+
+## Ce que F14.2 livre — titre du hero de la vitrine plus sobre
+
+- **Titre du hero** (`pages/home/HomePage.tsx`) : `clamp(32px, 26px + 1,8vw, 54px)` au lieu de 40 / 54 / 66 px par
+  paliers (640 et 1024 px) ; interligne 1,12 au lieu de 1,05 ; largeur limitée à 22 ch. Mesuré dans Edge :
+
+  | Largeur | Avant | Après |
+  | --- | --- | --- |
+  | 360 × 640 | 40 px, 7 lignes, bas du 1er bouton à 478 px | 32,5 px, 5 lignes, bouton à 366 px |
+  | 768 × 1024 | 54 px, 4 lignes, bouton à 407 px | 39,8 px, 4 lignes, bouton à 358 px |
+  | 1280 × 720 | 66 px, 7 lignes, bouton à 689 px (de justesse) | 49 px, 5 lignes, bouton à 479 px |
+  | 1920 × 1080 | 66 px, 7 lignes | 54 px (plafond), 5 lignes, bouton à 506 px |
+
+- **Lignes** : le texte validé fait 103 caractères ; à 22 ch par ligne il occupe au moins 5 lignes, quelle que soit la
+  taille. Les cibles « 3 lignes sur mobile, 2 à 3 sur ordinateur » ne sont pas atteignables sans changer le texte ou
+  la largeur du titre (voir point ouvert 79).
+- **Sous-titre** : le hero n'en a pas (seule l'accroche validée) ; rien à proportionner.
+- **Échelle** : titres de section 26 px sur mobile (30 px avant, trop proches du titre), 36 px à partir de 1024 px,
+  interligne 1,2 ; titres de cartes 24 px et d'étapes 20 px inchangés : hero > sections > cartes à toutes les largeurs.
+- **Vérifié à l'écran** (application construite) : premier bouton visible sans défilement à 1280 × 720 et à 360 × 640,
+  aucun défilement horizontal à 360, 768, 1280 et 1920 px, pas de chevauchement avec l'illustration ; couleurs
+  inchangées (encre 14,52 sur `#F7F3EA`, 14,18 sur `#FFF0C4`, « Destin » terracotta 4,71).
+- **Fichier modifié** : `src/pages/home/HomePage.tsx` ; `docs/etat-frontend.md`.
+
+## Ce que F17 livre — logo de la Fondation M
+
+- **Fichiers** : `src/assets/logo-fondation-blanc.avif` (source, renommée depuis `logo-fondation-blanc.avif.avif`,
+  795 × 554, non affichée) ; `src/assets/logo-fondation-blanc-160.png` (160 × 112, 4,5 ko, blanc sur fond
+  transparent, seul fichier affiché) ; `public/favicon-32.png` (32 × 32, 1 ko) et `public/apple-touch-icon.png`
+  (180 × 180, 6,6 ko) : logo blanc sur carré terracotta `#B8492A` arrondi, marge intérieure de 18 % ;
+  `public/favicon.svg` retiré, `index.html` déclare les deux PNG.
+- **Production sans dépendance** : rendu dans Edge sans interface (`--headless=new --default-background-color=00000000`,
+  fond de page transparent), capture PNG, puis vérification pixel par pixel par un décodeur PNG en Node (zlib intégré) :
+  PNG RGBA 8 bits, 8 243 pixels à alpha 0 hors du dessin, tous les pixels visibles blancs (RGB minimal 255) ; les
+  alphas faibles des bords appartiennent au dessin, qui touche le cadre (colonne de gauche, jambes du « m »).
+- **Composant `BrandLogo`** (`components/layout/BrandLogo.tsx`) : `<img>` du PNG blanc sur fond foncé ; masque CSS
+  (`mask-image` et `-webkit-mask-image`) du même PNG, rempli d'encre ou de terracotta, sur fond clair ou vif ; hauteur
+  par classe, ratio 160 : 112 ; `brand-logo` garde le masque à l'impression (`print-color-adjust: exact`).
+- **Emplacements** :
+  - barres latérales (44 px) : Établissement, Fondation et Mécène en blanc, Intervenant et Élève en masque encre ;
+    lien « Fondation M, accueil » vers l'accueil du rôle, contour de focus du thème ;
+  - connexions et inscription (48 px sur PC, 36 px sur mobile) : blanc sur terracotta et vert, encre sur jaune et
+    orange ; lien « Fondation M, accueil » vers la vitrine ;
+  - pages centrées (56 px, terracotta) : 404 et choix du compte avec lien vers la vitrine ; mot de passe obligatoire,
+    chargement et erreur de l'espace sans lien ;
+  - en-tête des comptes en attente et refusés (36 à 40 px, terracotta), sans lien ;
+  - fiche d'accès imprimée (36 px, encre) et pied de la vitrine (48 px, blanc) : logo décoratif à côté de
+    « Fondation M » écrit ;
+  - impressions de l'impact (32 px, encre) : logo décoratif à côté de « Document interne de la Fondation M… ».
+- **Inchangés** : en-tête de la vitrine (« Les Tisseurs de Destin »), titre de l'onglet, mentions « Fondation M » dans
+  les phrases, cases et bulles, nom du compte Fondation dans la carte utilisateur ; pas d'`og:image`.
+- **Vérifié à l'écran** (Edge sans interface, application construite, API simulée) : barres latérales des 5 rôles à
+  1280 px, connexions des 5 personas à 360 px, 404 à 360 et 1280 px, pied de la vitrine, fiche d'accès en aperçu
+  d'impression en couleur et en niveaux de gris ; icônes servies en `image/png` (200). L'onglet lui-même n'existe pas
+  en mode sans interface : le favicon est vérifié par son fichier et ses balises.
+
+### Fichiers de F17
+
+- **Nouveaux** : `src/components/layout/BrandLogo.tsx`, test `BrandLogo.test.tsx`, `src/assets/logo-fondation-blanc-160.png`,
+  `src/assets/logo-fondation-blanc.avif` (renommé), `public/favicon-32.png`, `public/apple-touch-icon.png`.
+- **Supprimé** : `public/favicon.svg`.
+- **Modifiés** : `src/components/layout/Logo.tsx` (lien « Fondation M, accueil »), `AppLayout.tsx`, `roleTheme.ts`
+  (`brand` remplace `logo`), `LoginSplitLayout.tsx`, `AuthSplitLayout.tsx`, `CenteredLayout.tsx` (`homeLink`),
+  `AccountStatusLayout.tsx`, `src/components/access/AccessSheet.tsx`, `src/routes/guards.tsx`,
+  `src/pages/MustChangePasswordPage.tsx`, `src/pages/home/HomePage.tsx`, `src/pages/foundation/impact/ImpactPage.tsx`,
+  `ImpactDetailPage.tsx`, test `ImpactPage.test.tsx`, `src/styles/theme.css`, `index.html`, `docs/etat-frontend.md`,
+  `fondationm-web/README.md`.
+- **Tests précisés** (garde-fous gardés, pas affaiblis) : `src/pages/donor/DonorNoPhoto.test.tsx` (F13) et
+  `src/pages/home/HomePage.test.tsx` (F14) n'acceptaient aucun `<img>` ; le logo local en est un. Ils vérifient
+  désormais qu'aucune autre image n'apparaît, qu'aucune adresse Cloudinary n'est affichée côté mécène et que le seul
+  `<img>` est le PNG du logo (décoratif sur la vitrine).
+
+## Ce que F16.1 livre — impact interactif, export et barre latérale
+
+- **Barre latérale (tous les rôles)** : icône dans une case fixe de 24 px (libellés alignés), 14 px entre icône et texte,
+  entrées de 44 px au moins (8 px de marge verticale et interligne 1,2 pour un libellé sur deux lignes), pastille à
+  droite à 8 px du texte, 6 px entre les entrées ; navigation basse : 4 px entre icône et libellé. La maquette n'a pas
+  d'icône dans la barre latérale : la hauteur (44 px), la marge (14 px), le rayon (12 px) et la pastille à droite sont
+  les siens ; seul l'écart entre entrées passe de 4 à 6 px. Contour de focus inchangé.
+- **Fiche d'impact `/fondation/impact/:meetingId`** (remplace la ligne dépliable ; `?rencontre=` y redirige) : retour à
+  la liste avec sa période et ses filtres, faits (ville, secteur, classe, intervenant), statuts des retours, « Lire les
+  retours de cette rencontre », « Exporter cette rencontre », « Imprimer la fiche ». Graphiques : présence (présents
+  pleins, absents hachurés, taux), filles et garçons (plein / croisillons, âge moyen), temps passé (durée,
+  heures-élèves comparées à la moyenne de la période), notes (école, intervenant, sur 5), émotions citées (toutes,
+  par un ou deux retours), « Les élèves étaient » (pastilles). Chacun a un libellé ARIA et un volet « Voir les
+  valeurs ». Sans ligne « Classe » : « Chiffres non renseignés… » puis notes, émotions et ambiance ; présents >
+  effectif : « Incohérent », sans barre ; sans « sur N » : « effectif non déclaré » ; sans durée : durée du créneau à
+  part, non comptée. Identifiant inconnu ou rencontre non réalisée : « Rencontre introuvable ».
+- **Liste** : graphiques d'ensemble « Où et quand » (présences, heures-élèves et taux de présence par mois ; par
+  ville ; par secteur de l'intervenant), qui suivent la période et les filtres ; tableau triable (`?tri=`, `?ordre=`,
+  `aria-sort`), en-tête collant dans une région de défilement focalisable (« Tableau des rencontres réalisées »), un
+  seul lien par ligne (l'établissement) étendu à toute la ligne, pastilles de statut avec forme (coche, cercle,
+  tiret), mini-barre de présence ; cartes mobiles avec le même lien unique.
+- **Export CSV** (« Exporter (CSV) ») de la liste filtrée et triée, 26 colonnes (voir décision 162), et **impression**
+  (« Imprimer ») : la même fenêtre d'avertissement avant chacun, focus sur « Annuler ». Impression : barre latérale,
+  navigation, filtres et boutons masqués ; en tête « Document interne de la Fondation M. Données sensibles : ne pas
+  diffuser. » et les filtres en clair ; graphiques et hachures imprimés (`print-color-adjust: exact`).
+- **Vérifié à l'écran** (Edge sans interface, application construite, API simulée par interception) : barre latérale
+  des 5 rôles à 1280 px et navigation basse à 360 px ; liste, fiche et fiche sans chiffres à 360 et 1280 px sans
+  défilement horizontal de la page ; aperçu d'impression de la fiche et de la liste, en couleur et en niveaux de gris
+  (plein, hachures et croisillons distincts).
+
+### Fichiers de F16.1
+
+- **Nouveaux** : `src/pages/foundation/impact/` `ImpactDetailPage.tsx`, `ImpactOverview.tsx`, `impactCharts.tsx`,
+  `impactCsv.ts`, `ExportDialog.tsx` ; tests `ImpactDetailPage.test.tsx`, `impactCsv.test.ts` ; `src/lib/download.ts`.
+- **Modifiés** : `src/components/layout/AppLayout.tsx` (espacement, impression), `src/auth/roles.ts`
+  (`foundationImpactPath`), `src/routes/routes.tsx`, `src/styles/theme.css` (`impact-print`, en-tête répété),
+  `src/pages/foundation/impact/ImpactPage.tsx`, `ImpactViews.tsx`, `impactModel.ts`, tests `ImpactPage.test.tsx`,
+  `impactModel.test.ts`, `docs/etat-frontend.md`, `fondationm-web/README.md`.
+
+## Ce que F16 livre — « Impact des rencontres » de la Fondation et tableau de bord sur 12 mois
+
+- **`/fondation/impact`** (rôle FOUNDATION seulement, sans maquette) : chiffres de la ligne « Classe » des retours de
+  l'école, rencontre par rencontre. Backend inchangé ; trois listes, toutes les pages (`size=100`) :
+  `GET /api/foundation/meetings` (cache de F7, rencontres COMPLETED), `GET /api/foundation/feedbacks` (cache de F9,
+  Soumis et Validés) et `GET /api/foundation/accounts?role=SPEAKER&status=VALIDATED` (secteur des intervenants).
+  - **En-tête** : « Impact des rencontres », sélecteur « Ce trimestre / Cette année » (`?periode=`), filtres « Ville »
+    (ville de l'établissement) et « Secteur de l'intervenant » (dont « Secteur inconnu »), dans l'URL (`?ville=`,
+    `?secteur=`), sans nouvel appel.
+  - **Synthèse** (6 cartes, chacune avec sa base « sur n rencontres ») : rencontres avec chiffres « N_c / N »,
+    présences cumulées, heures-élèves, taux de présence, part de filles, note moyenne ; ligne « Ces totaux comptent
+    {n} retours encore « Soumis », pas encore validés par la Fondation M. » ; volet « Comment ces chiffres sont
+    calculés ».
+  - **Par rencontre** : PC = tableau (Date, Établissement · classe, Intervenant, Présents / effectif, Présence,
+    Filles, Heures-élèves, Note, Retours), trié du plus récent au plus ancien, ligne de détail dépliable
+    (`aria-expanded`, `?rencontre=`) ; mobile = une carte par rencontre et « Voir le détail ». Détail : ville, secteur,
+    présents, effectif déclaré, absents, taux de présence, filles, garçons, part de filles, âge moyen, durée,
+    heures-élèves, note moyenne (nombre de notes), émotions les plus citées, « Les élèves étaient », statut des deux
+    retours en texte (« École : Validé / Soumis / Absent »), « Lire les retours de cette rencontre ».
+  - Sans ligne « Classe » lisible : « Chiffres non renseignés » (comptée dans N, pas dans N_c). Sans « sur N » :
+    effectif, absents et présence « — ». Présents > effectif : « Incohérent », exclu du taux. Sans durée dans la
+    ligne : exclue des heures-élèves ; la durée du créneau n'apparaît que dans le détail (« durée du créneau : …, non
+    comptée »).
+  - Comptes intervenants en erreur : la page reste lisible, secteurs « Secteur inconnu », alerte avec « Réessayer ».
+- **Accès** : entrée « Impact des rencontres » dans la barre latérale de la Fondation seulement (navigation basse
+  inchangée, 5 entrées) ; lien « Voir l'impact par rencontre » sur le tableau de bord, sur mobile. Mécène, école et
+  autres rôles redirigés vers leur espace, sans aucun appel `/api/foundation` (testé). Aucun export, aucun « Copier ».
+- **Tableau de bord** : « Cette année » = les 12 mois de l'année civile ; « Rencontres par mois » dans les deux vues ;
+  libellé ARIA et tableau de repli (colonne « Mois ») sur 12 lignes ; sur mobile, barres resserrées (≈ 21 px à
+  360 px) et initiales des mois (J F M A M J J A S O N D) ; sur PC, « Janv. »… `lib/period.ts` inchangé : la vue du
+  mécène (F10) ne bouge pas.
+- **Vérifié à l'écran** (Edge sans interface, application construite, API simulée par interception, environ
+  70 rencontres de janvier à décembre, 8 villes, août vide) : `/fondation/impact?periode=annee` et
+  `/fondation/tableau-de-bord?periode=annee` à 360 px et 1280 px sans défilement horizontal de la page (le tableau
+  défile dans son cadre s'il est trop large).
+
+### Fichiers de F16
+
+- **Nouveaux** : `src/pages/foundation/impact/` (`ImpactPage.tsx`, `ImpactViews.tsx`, `impactModel.ts`, `impactData.ts` ;
+  tests `impactModel.test.ts`, `ImpactPage.test.tsx`), `src/test/impactFixtures.ts`.
+- **Modifiés** : `src/auth/roles.ts` (chemin, entrée de navigation), `src/components/layout/icons.tsx` (`ImpactIcon`),
+  `AppLayout.tsx`, `src/routes/routes.tsx`, `src/pages/foundation/meetings/foundationMeetingsData.ts` (`speakerId`),
+  `src/pages/foundation/dashboard/dashboardModel.ts`, `DashboardBlocks.tsx`, `DashboardPage.tsx` (12 mois, lien
+  mobile), tests `dashboardModel.test.ts`, `DashboardPage.test.tsx`, `docs/etat-frontend.md`, `fondationm-web/README.md`.
+
+## Ce que F14 livre — vitrine publique « Les Tisseurs de Destin »
+
+- **« / » sans jeton** affiche la vitrine (décision 137) ; avec un jeton, la redirection vers l'espace reste celle
+  d'avant. **Aucun appel à l'API** : la page s'affiche même si le serveur dort (seules les polices Google sont chargées).
+- **Aucune maquette** : composants, jetons et polices du design « Marché ».
+- **Structure** (un seul h1, puis h2 et h3) :
+  - lien d'évitement « Aller au contenu » (visible au focus) ;
+  - en-tête : « Les Tisseurs de Destin » et le menu « Se connecter » (Établissement, Intervenant, Élève, Mécène,
+    Équipe Fondation M) ;
+  - hero : accroche validée (h1, « Destin » en terracotta), « Inscrire mon établissement », « Partager mon expérience »,
+    illustration, grandes formes douces aux couleurs du thème derrière l'illustration (jamais sous le texte) ;
+  - « Le projet » : texte validé, sans « en classe ou en ligne » (l'application ne propose que des rencontres en
+    classe) ;
+  - « Comment ça marche » : Inscription, Demande, Rencontre, Retour ;
+  - « Pour qui ? » : cinq cartes aux couleurs des espaces (Établissement scolaire, Intervenant, Élève, Mécène, Équipe
+    Fondation M) ; inscription seulement pour l'établissement et l'intervenant ; « Ton accès t'est remis par ton
+    établissement. », « Votre accès vous est remis par la Fondation M. », « Réservé à l'équipe de la Fondation M. » ;
+  - pied de page : « Un projet de Monsieur Amadou Diaw, fondateur du groupe ISM. » et « Fondation M ».
+- **Illustrations** : SVG en ligne, géométriques, sans visage (une grande figure tend un fil qui se tisse autour de
+  trois jeunes ; bande « fil tissé » entre les sections et en haut du pied de page ; pictogrammes au trait dans des
+  pastilles) ; toutes `aria-hidden`.
+- **Animations légères** (décision 147) : le fil se dessine une fois, les jeunes se balancent lentement, la bande « fil
+  tissé » glisse, sections et cartes apparaissent au défilement, cartes et boutons montent au survol et au focus. Toutes
+  coupées par `prefers-reduced-motion: reduce` ; sans JavaScript, tout est visible.
+- **`index.html`** : titre « Les Tisseurs de Destin — Fondation M » pour toute l'application, description, `og:title`,
+  `og:description`, `og:type=website`, `og:locale=fr_FR`, sans image.
+- **Vérifié à l'écran** (Edge sans interface, application construite) : 360 px et 1280 px sans défilement horizontal
+  (`scrollWidth` = largeur visible), menu ouvert dans l'écran, un seul h1, aucune requête hors du site sauf les polices ;
+  animations actives : les 12 éléments `[data-reveal]` apparaissent au défilement ; animations réduites
+  (`prefers-reduced-motion` émulé) : aucun élément caché, aucune animation en cours.
+
+### Fichiers de F14
+
+- **Nouveaux** : `src/pages/home/` (`HomePage.tsx`, `HomeIllustrations.tsx`, `LoginMenu.tsx`, `homeContent.ts`,
+  `useReveal.ts`) ; test `HomePage.test.tsx`.
+- **Modifiés** : `src/routes/guards.tsx` (vitrine sans jeton sur « / »), `index.html`, `src/styles/theme.css`
+  (animations de la vitrine), `docs/etat-frontend.md`, `fondationm-web/README.md`.
 
 ## Ce que F13 livre — « Mon profil », mot de passe, photo et logo
 
@@ -1153,7 +1351,7 @@ Passe de conformité valeur par valeur (couleurs, tailles, poids, rayons, paddin
     les indicateurs ne donnent pas (retards, à marquer, taux, rencontres par mois) vient des rencontres de F7.
 82. **Taux de réalisation** : COMPLETED / (COMPLETED + CONFIRMED dont `endAt` est passé), début du créneau dans la
     période ; « — » si le dénominateur est 0 ; les annulations ne comptent pas.
-83. **« Rencontres par mois »** : 3 mois du trimestre civil (la maquette en montre 4) ou 4 trimestres de l'année ;
+83. **« Rencontres par mois »** : 3 mois du trimestre civil (la maquette en montre 4) ou 4 trimestres de l'année (12 mois depuis F16, décision 153) ;
     « Prévues » = PENDING ou CONFIRMED à venir. Contour 1 px `#4A4A57` sur « Prévues » (`#9DAA3C`, ≈ 2,3:1 sur blanc) et
     « Annulées » (`#C9BFA8`, ≈ 1,6:1 sur `#F7F3EA`), barres et pastilles de légende, pour passer le seuil non textuel de
     3:1 ; valeurs écrites et tableau alternatif.
@@ -1319,6 +1517,132 @@ Passe de conformité valeur par valeur (couleurs, tailles, poids, rayons, paddin
      non textuel 3) ; initiales inchangées (crème sur indigo 9,24, encre sur orange 5,71, terracotta foncé sur crème
      6,27). **Échec signalé** : cadre blanc du logo sur carte blanche 1,00:1 (bordure `#E6DECB` 1,30:1) ; non textuel et
      décoratif (le logo porte l'information), laissé tel quel.
+136. **Vitrine publique à « / »** pour les visiteurs : statique, aucun appel à l'API, illustrations SVG en ligne, aucune
+     dépendance nouvelle ; aucune fonctionnalité absente, aucun chiffre, témoignage, logo ni photo.
+137. **Routage** : sans jeton, `RequireAuth` rend la vitrine sur « / » seulement ; ailleurs, la connexion du dernier rôle.
+     Avec un jeton, « / » mène toujours à `destinationFor(user)` (cas accepté : jeton présent et serveur endormi,
+     chargement et bandeau de réveil, pas de vitrine). La 404 « Revenir à l'accueil » mène un visiteur à la vitrine.
+138. **Déconnexion, session expirée, page protégée sans jeton** : inchangées (connexion du rôle).
+139. **En-tête** : titre seul et menu « Se connecter » à cinq entrées (bouton à volet, `aria-expanded`, Échap ferme et rend
+     le focus, clic extérieur ferme, liens de 44 px) ; pas de liens d'ancre, pas de défilement animé.
+140. **Liens au texte explicite** (« Connexion établissement », « Connexion mécène »…) plutôt que cinq « Se connecter ».
+141. **Titres** : h1 = accroche validée ; h2 = Le projet, Comment ça marche, Pour qui ? ; h3 = étapes et cartes.
+142. **Titre et métadonnées** dans `index.html` pour toute l'application (titre, description, Open Graph de base sans
+     image) ; la vitrine règle aussi `document.title`.
+143. **Contrastes de F14** (calculés, seuil 4,5 pour le texte, 3 pour le reste) : en-tête et titres encre sur `#F7F3EA`
+     14,52 ; « Se connecter » crème sur indigo 9,24 ; menu encre sur blanc 16,08 (survol 14,52) ; lien d'évitement crème
+     sur encre 13,14 ; bouton principal blanc sur terracotta 5,22 (survol 7,68) ; bouton contour encre sur blanc 16,08 ;
+     étapes : numéro blanc sur terracotta 5,22, texte gris sur blanc 8,72 ; cartes : crème sur indigo 9,24, encre sur
+     orange 5,71, encre sur jaune 7,50, blanc sur vert 6,14, blanc sur terracotta 5,22, boutons blancs encre 16,08,
+     contours survolés 6,95 (école) et 4,86 (intervenant) ; pied de page crème sur encre 13,14. Focus : indigo sur
+     `#F7F3EA` 10,21, crème sur indigo 9,24, encre sur orange 5,71, encre sur jaune 7,50, crème sur vert 5,01, crème
+     sur terracotta 4,26. Aucun échec ; jamais de blanc sur orange. Compléments de la retouche dans la décision 147.
+144. *(Remplacée par la décision 147.)*
+145. **Illustrations** : figures géométriques sans visage ni détail, qui ne figurent personne de réel.
+146. **Vocabulaire** : « Mécène » sur la vitrine (carte, « Connexion mécène », menu), comme dans les maquettes et les
+     pages de connexion.
+147. **Animations légères de la vitrine** (remplace la décision 144), uniquement sur `transform` et `opacity`
+     (`styles/theme.css`, classes `vitrine-*`) :
+     - le fil jaune se dessine une fois (≈ 1,5 s) par un cadre de découpe qui s'élargit ; les trois jeunes se balancent
+       lentement (± 2,5°, 3,6 s, décalés) ; la bande « fil tissé » glisse en 48 s, dans un cadre `overflow-hidden` ;
+     - sections et cartes apparaissent une fois (fondu, glissement de 24 px) par `IntersectionObserver` (`useReveal`) ;
+     - cartes : montée de 4 px et ombre `shadow-raised` au survol et au focus d'un lien ; boutons : montée de 2 px et
+       ombre ; seules les montées sont animées.
+     **Coupure** : tout est dans `@media (prefers-reduced-motion: no-preference)` ; avec `reduce`, aucune animation ni
+     montée. L'état par défaut est l'état final : sans JavaScript, sans `IntersectionObserver` ou avec `reduce`, rien
+     n'est masqué ; un élément qui reçoit le focus reste visible. Pas de clignotement ; aucun texte ne dépend d'une
+     animation. **Contrastes ajoutés** (calculés) : « Destin » terracotta sur `#F7F3EA` 4,71 ; h1 encre sur `#F7F3EA`
+     14,52 et sur `#FFF0C4` 14,18 (fin de ligne sur PC) ; numéros blanc sur terracotta 5,22 ; pictogrammes (seuil 3) :
+     indigo sur `#E3E5F5` 9,04, sur blanc indigo 11,31, terracotta foncé 7,68, encre 16,08, vert 6,14, terracotta
+     5,22 ; fils orange 5,71 et jaune 7,50 sur encre, terracotta 4,71 sur `#F7F3EA`. Le pictogramme orange sur blanc
+     (2,82) est remplacé par le terracotta foncé ; le bord de la pastille blanche sur la carte orange (2,82) est un fond
+     décoratif sans texte.
+148. **« Impact des rencontres »** : rencontres COMPLETED dont le début est dans la période, retours de tous statuts (le
+     plus récent de chaque auteur), secteur tiré des comptes intervenants validés ; trois listes, toutes les pages, aucun
+     point d'accès nouveau.
+149. **Chiffres de la ligne « Classe » du retour de l'école, sans rien estimer** : effectif = « sur N » de cette ligne
+     uniquement (jamais l'effectif actuel de la classe) ; absents = effectif − présents et taux = présents ÷ effectif,
+     seulement si l'effectif est connu et ≥ présents (« Incohérent » sinon) ; part de filles = filles ÷ (filles +
+     garçons) ; heures-élèves = durée de la ligne ÷ 60 × présents, rien sans durée (la durée du créneau n'est affichée
+     qu'en détail, jamais comptée) ; note = moyenne des notes présentes ; émotions des deux retours, 3 au plus, par
+     fréquence puis ordre alphabétique ; ambiance = « Les élèves étaient » de l'intervenant.
+150. **Synthèse** : sommes et taux pondérés (Σ ÷ Σ) sur les seules rencontres qui ont la donnée, base affichée sur chaque
+     carte ; « Présences cumulées » (un élève présent à deux rencontres compte deux fois) ; nombre de retours « Soumis »
+     dont un chiffre ou une note est compté, annoncé sous les cartes.
+151. **Ville et secteur** : ville = établissement ; secteur = profil du compte de l'intervenant (identifiant du compte =
+     `speakerId` / `speaker.id` des rencontres, vérifié dans le backend), sinon « Secteur inconnu ».
+152. **Accès et vie privée** : rôle FOUNDATION seulement (route des pages du rôle), entrée de barre latérale
+     (`mobile: false`) et lien depuis le tableau de bord sur mobile ; aucun récit cité, aucun nom d'élève, aucun export
+     ni « Copier le tableau ».
+153. **Tableau de bord « Cette année » sur 12 mois** (remplace les 4 trimestres de la décision 83) ; « Rencontres par
+     mois » dans les deux vues ; `periodPhrase` (« depuis janvier ») et `lib/period.ts` inchangés.
+154. **12 barres sur mobile** : espacement de 4 px, barres d'environ 21 px à 360 px, totaux en 11 px, initiales des mois
+     décoratives ; libellé ARIA et tableau de repli donnent les mois en entier.
+155. **Contrastes de F16** (calculés) : cartes encre sur blanc 16,08, bases gris sur blanc 8,72 ; mention « Soumis » encre
+     sur `#FDE7A6` 13,14 ; tableau : en-têtes gris sur blanc 8,72, cellules encre 16,08, ligne dépliée encre sur
+     `#F7F3EA` 14,52 et gris 7,87 ; pastilles « Validé » vert sur vert pâle 5,21, « Soumis » encre sur `#FDE7A6` 13,14,
+     « Absent » gris sur `#F7F3EA` 7,87 ; date des cartes terracotta foncé sur blanc 7,68 ; liens indigo sur blanc 11,31
+     et sur `#F7F3EA` 10,21 ; alerte rouge sur rouge pâle 5,33 ; graphique : initiales gris sur blanc 8,72, totaux
+     16,08 ; focus indigo ≥ 10,21. Aucun échec.
+156. **Barre latérale réespacée** : case d'icône de 24 px, 14 px entre icône et texte, entrées de 44 px au moins (8 px de
+     marge verticale, interligne 1,2), pastille à droite (8 px du texte), 6 px entre les entrées ; navigation basse :
+     4 px entre icône et libellé. Couleurs, entrée active et focus inchangés (décisions 36 et 54).
+157. **Fiche d'impact en page** (`/fondation/impact/:meetingId`) : la ligne dépliable de F16 est retirée ; `?rencontre=`
+     redirige vers la fiche ; la fiche garde la période et les filtres de la liste (retour, moyenne de comparaison).
+158. **Graphiques de la fiche** : présence (P et E − P, taux P ÷ E si E connu et ≥ P), filles et garçons (F ÷ (F + G)),
+     temps (durée de la ligne « Classe », heures-élèves = durée ÷ 60 × présents, comparées à la moyenne des rencontres de
+     la période qui en ont), notes (1 à 5, « Pas de note »), émotions (toutes, comptées par retour), ambiance en
+     pastilles ; libellé ARIA et « Voir les valeurs » pour chacun.
+159. **Graphiques d'ensemble G1 à G5** : présences par mois (Σ P), heures-élèves par mois (Σ heures-élèves), taux de
+     présence par mois (Σ P ÷ Σ E sur les rencontres à effectif cohérent, « — » sans base, jamais 0 %), par ville et par
+     secteur (présences, rencontres, taux) ; ils suivent période et filtres. Écartés : émotions de la période, notes par
+     mois, part de filles par mois, carte.
+160. **Tableau** : tri par colonne (Date, Établissement, Intervenant, Présents, Présence, Filles, Heures-élèves, Note),
+     `aria-sort`, valeurs absentes toujours en bas, égalités départagées par date décroissante puis identifiant ; région
+     de défilement focalisable (`role="region"`, `tabindex="0"`, contour de focus) avec en-tête collant ; un seul lien
+     par ligne (l'établissement), étendu à la ligne en CSS (aucun deuxième arrêt de tabulation) ; pastilles texte +
+     forme ; mini-barre de présence avec le pourcentage écrit.
+161. **Graphiques maison** en SVG et CSS, sans bibliothèque ; motifs SVG (hachures, croisillons) pour ne pas dépendre de
+     la couleur ; `print-color-adjust: exact` à l'impression.
+162. **Export et impression** : CSV UTF-8 avec BOM, « ; », CRLF, virgule décimale (2 décimales au plus), dates
+     jj/mm/aaaa, cellule vide pour l'inconnu, apostrophe devant toute cellule de texte commençant par =, +, -, @,
+     tabulation ou retour chariot. 26 colonnes : Date, Heure de début, Établissement, Classe, Ville, Intervenant, Secteur,
+     Chiffres, Présents, Effectif déclaré, Absents, Taux de présence (%), Cohérence, Filles, Garçons, Part de filles (%),
+     Âge moyen, Durée (min, entière), Heures-élèves, Note école, Note intervenant, Note moyenne, Émotions les plus citées
+     (toutes pour une fiche), Les élèves étaient, Retour école, Retour intervenant. Ni récit, ni nom d'élève, ni e-mail,
+     ni téléphone. Noms de fichiers neutres : `impact-rencontres-2026-T4.csv`, `impact-rencontres-2026.csv`,
+     `impact-rencontre-2026-11-10.csv`. Fenêtre d'avertissement avant l'export et avant l'impression (« Exporter les
+     données ? » / « Imprimer les données ? »), focus sur « Annuler » ; elle ne parle d'aucune traçabilité.
+163. **Traçabilité des exports** : aucune (pas de point d'accès d'audit, rien de journalisé côté frontend) ; point ouvert 77.
+164. **Contrastes de F16.1** (calculés) : pastilles « Validé » 5,21, « Soumis » 13,14, « Absent » 7,87 ; en-têtes triables
+     gris 8,72 et encre 16,08 sur blanc ; ligne survolée encre 14,52 et gris 7,87 sur `#F7F3EA` ; « Incohérent » rouge sur
+     blanc 6,51, sur `#F7F3EA` 5,88, encart rouge sur rouge pâle 5,33 ; « Voir les valeurs » indigo sur blanc 11,31 ;
+     pastilles d'ambiance indigo sur `#E3E5F5` 9,04. Non textuel (seuil 3) : barres indigo 11,31, filles terracotta foncé
+     7,68, hachures grises 8,72, croisillons indigo 11,31, mini-barre indigo sur `#F7F3EA` 10,21, focus de la région
+     10,21. Aucun échec.
+165. **`BrandLogo` unique** : blanc tel quel sur fond foncé (indigo 11,31, terracotta 5,22, vert 6,14, encre 16,08) ; masque
+     CSS d'un seul fichier blanc sur fond clair ou vif (encre sur orange 5,71 et sur jaune 7,50, terracotta sur blanc 5,22
+     et sur `#F7F3EA` 4,71, encre sur papier 16,08) ; seuil graphique de 3:1 dépassé partout. Couleurs par rôle :
+     Établissement, Fondation, Mécène blanc ; Intervenant, Élève encre.
+166. **Remplace** « FondationM » dans les barres latérales, connexions, inscription, pages centrées et en-têtes de statut ;
+     **accompagne** « Fondation M » écrit sur la fiche d'accès imprimée, au pied de la vitrine et dans l'en-tête
+     d'impression de l'impact (logo décoratif).
+167. **Un seul « Fondation M » lu** : texte alternatif ou masque nommé quand le logo est seul ; logo décoratif dans un lien
+     nommé « Fondation M, accueil » (barre latérale : accueil du rôle ; pages publiques : vitrine) ; logo non cliquable
+     sur le mot de passe obligatoire, le chargement et l'erreur de l'espace, les comptes en attente ou refusés, le papier.
+168. **Un seul fichier affiché, le PNG 160 × 112** (masque et `<img>`), sans `<picture>` ni `image-set()` ; l'AVIF reste la
+     source dans `src/assets`. Le PNG est lu partout, y compris par les anciens Safari.
+169. **Production des images sans dépendance** : Edge sans interface, fond transparent (`--default-background-color=00000000`
+     et `Emulation.setDefaultBackgroundColorOverride`), transparence vérifiée par décodage du PNG avant intégration.
+170. **Favicon** : logo blanc sur carré terracotta arrondi, marge de 18 %, PNG 32 px et icône Apple 180 px ; `favicon.svg`
+     retiré ; pas d'`og:image` (point ouvert 73 conservé).
+171. **Tailles** : barres latérales 44 px, connexions 48 px (36 px sur mobile), pages centrées 56 px, en-têtes de statut 36 à
+     40 px, vitrine 48 px, fiche d'accès 36 px, impressions de l'impact 32 px ; largeur par le ratio, sans décalage de mise
+     en page. Contours de focus des liens : blanc sur terracotta (5,22) et vert (6,14), encre sur jaune (7,50) et orange
+     (5,71) ; thème inchangé dans les barres latérales.
+172. **Titre du hero plus sobre** (F14.2) : taille fluide `clamp(32px, 26px + 1,8vw, 54px)` (32,5 px à 360 px, 49 px à 1280 px,
+     plafond 54 px), interligne 1,12, largeur de 22 ch au plus ; titres de section 26 px sur mobile et 36 px sur PC
+     (interligne 1,2) pour garder l'échelle hero > sections > cartes ; contenu et couleurs inchangés.
 
 ## Écarts
 
@@ -1331,6 +1655,15 @@ Passe de conformité valeur par valeur (couleurs, tailles, poids, rayons, paddin
   la Fondation en lecture seule (aucun point d'accès de modification).
 - **Avatars ajoutés** là où la maquette ne montre que du texte (détail d'une demande ou d'une rencontre chez
   l'intervenant et la Fondation, auteur d'un retour) : même taille que les initiales existantes.
+- **« Impact des rencontres » sans maquette** (F16) : composants et jetons existants, à valider avec le design ; fiche,
+  graphiques, export et impression ajoutés en F16.1, sans maquette non plus.
+- **Logo** (F17) : la maquette écrit « FondationM » en Lilita (crème, terracotta ou encre) ; le logo le remplace, en blanc
+  sur les fonds foncés (au lieu de la crème) et en masque encre ou terracotta ailleurs.
+- **Barre latérale** (F16.1) : 6 px entre les entrées au lieu des 4 px de la maquette ; icônes (absentes de la maquette,
+  ajoutées en F4) dans une case fixe de 24 px.
+- **Vitrine sans maquette** (F14) : structure proposée et validée, à revoir avec le design ; texte « Le projet »
+  corrigé (sans « en classe ou en ligne ») ; animations légères ajoutées (décision 147), absentes des maquettes de
+  l'application.
 
 ## Écarts maquette / backend
 
@@ -1594,6 +1927,26 @@ Passe de conformité valeur par valeur (couleurs, tailles, poids, rayons, paddin
     Cloudinary.
 71. **Schémas fusionnés et `photoUrl` facultatif** : le contrat fusionne les profils, et `photoUrl` peut manquer là où il
     est déclaré ; le frontend le traite comme facultatif partout et n'affiche que les adresses Cloudinary.
+72. **Polices de la vitrine** : Lilita One et Nunito viennent de Google Fonts (comme le reste de l'application) ; sans
+    réseau vers Google, la vitrine s'affiche avec les polices de repli. Auto-héberger les polices supprimerait ce lien.
+73. **Partage de la vitrine** : pas d'`og:image` (aucune image validée) ni d'URL canonique (domaine de production non
+    fixé).
+74. **Secteur absent des rencontres et des retours** (F16) : il vient de la liste des comptes intervenants validés (un
+    appel de plus ; un intervenant qui n'est plus validé apparaît « Secteur inconnu »). **Backend : `sector` dans
+    `SpeakerInfo`.**
+75. **`SpeakerInfo` des retours** : le contrat y déclare ville, pays et compétences, le backend ne renvoie que `id` et
+    `fullName` (suite du point 71). La page Impact ne lit que le nom.
+76. **Taille des listes** : la page Impact charge toutes les rencontres et tous les retours (25 pages de 100 au plus,
+    « Chiffres partiels » au-delà). **Backend : filtres `from` / `to` sur `GET /api/foundation/feedbacks` et
+    `GET /api/foundation/meetings`, ou un agrégat par rencontre.**
+77. **Audit des exports** (F16.1) : l'export CSV et l'impression de l'impact ne sont tracés nulle part (aucun point
+    d'accès). **Backend : un point d'accès d'audit (qui, quand, quelle période, combien de rencontres) appelé avant le
+    téléchargement.**
+78. **Export côté serveur** : le CSV est construit dans le navigateur à partir des listes chargées (25 pages de 100 au
+    plus) ; au-delà, l'export est partiel comme la page (« Chiffres partiels »).
+79. **Titre du hero en 3 lignes** (F14.2) : impossible avec le texte validé (103 caractères) et une ligne de 22 ch ; il
+    faudrait un texte plus court, ou un titre court (« Les Tisseurs de Destin ») suivi d'une phrase en sous-titre, ce
+    qui change la structure validée en F14.
 
 ## Écarts de design restants
 
@@ -1675,7 +2028,7 @@ attendue (maquette) et la raison.
 | Tableau de bord | `pages/foundation/dashboard/DashboardBlocks.tsx` | Carte « Délais de validation » | « Notes moyennes » (aucune donnée de délai). |
 | Tableau de bord | idem | « {n} encore attendus (écoles et intervenants) » | « {n} à valider ». |
 | Tableau de bord | idem | Carte demandes « dont 2 depuis plus de 48 h » | « dont {n} en attente depuis 2 jours ou plus » (règle de F7). |
-| Tableau de bord | idem | « Ce trimestre » : 4 barres (Sept. à Déc.) | 3 mois du trimestre civil. |
+| Tableau de bord | idem | « Ce trimestre » : 4 barres (Sept. à Déc.) | 3 mois du trimestre civil ; « Cette année » : 12 mois (F16). |
 | Tableau de bord | idem | Barres et légende « Prévues » / « Annulées » sans contour | Contour 1 px `#4A4A57` (seuil non textuel 3:1). |
 | Tableau de bord (mobile) | `pages/foundation/dashboard/DashboardPage.tsx` | Pas de sélecteur de période | Sélecteur conservé (« Cette année » accessible sur téléphone) ; « Rencontres par statut » masqué comme la maquette. |
 | Tableau de bord | `pages/foundation/dashboard/DashboardBlocks.tsx` | « Le moment de la semaine » toujours | « Un moment marquant » si le retour a plus de 7 jours. |
@@ -1702,3 +2055,9 @@ attendue (maquette) et la raison.
 | Mon impact | `pages/speaker/ImpactSummary.tsx` | — | Ajoutés : notes de fiabilité (effectif ou durée inconnus), rencontres en attente de confirmation, « D'après {n} retours sur {m} rencontres réalisées. ». |
 | « Mon profil » (toutes personas) | `pages/profile/ProfilePage.tsx` | Aucune maquette | Sections sur fond blanc, jetons existants (écart F13). |
 | Photo / logo | `pages/profile/PhotoField.tsx` | — | Pas de recadrage (décision 129) ; cadre blanc du logo 1,00:1 sur la carte (décoratif, décision 135). |
+| Vitrine « / » | `pages/home/HomePage.tsx` | Aucune maquette | Structure validée en ÉTAPE A de F14 ; jetons, polices et thèmes de cartes existants ; animations légères coupées par `prefers-reduced-motion` (décision 147). |
+| Tableau de bord (W3-pilotage) | `pages/foundation/dashboard/DashboardBlocks.tsx` | « Cette année » : trimestres | 12 mois, initiales sur mobile (décisions 153 et 154). |
+| Impact des rencontres | `pages/foundation/impact/ImpactPage.tsx` | Aucune maquette | Tableau PC et cartes mobiles, jetons existants (F16). |
+| Barre latérale (toutes les personas) | `components/layout/AppLayout.tsx` | Entrées sans icône, 4 px entre elles | Icônes en case de 24 px, 14 px d'écart, 6 px entre les entrées (décision 156). |
+| Impact : fiche, graphiques, export | `pages/foundation/impact/` | Aucune maquette | Fiche en page, graphiques SVG maison, export CSV et impression (F16.1). |
+| Toutes les marques « FondationM » | `components/layout/BrandLogo.tsx`, `Logo.tsx` | Texte Lilita « FondationM » | Logo (F17) : blanc sur fond foncé, masque encre ou terracotta ailleurs (décisions 165 à 171). |

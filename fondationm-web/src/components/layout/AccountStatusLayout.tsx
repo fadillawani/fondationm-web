@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useCurrentUser } from '../../auth/currentUserContext'
 import { useLogout } from '../../auth/hooks'
+import { BrandLogo } from './BrandLogo'
 
 /**
  * Pages de statut du compte (maquette W1-E1-attente, W2-E7) : en-tête blanc (logo terracotta Lilita 28,
@@ -13,7 +14,7 @@ export function AccountStatusLayout({ who, children }: { who?: string; children:
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
       <header className="flex items-center justify-between gap-4 bg-surface px-4 py-4 md:px-10 md:py-5">
-        <span className="font-display text-2xl leading-none text-terra md:text-[28px]">FondationM</span>
+        <BrandLogo tone="terra" className="h-9 md:h-10" />
         <div className="flex min-w-0 items-center gap-4">
           <span className="hidden truncate text-sm font-bold text-muted sm:inline">{who ?? user.displayName}</span>
           <button

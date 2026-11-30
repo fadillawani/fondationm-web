@@ -56,7 +56,9 @@ describe('Vitrine publique « / » (F14)', () => {
     await screen.findByRole('heading', { level: 1 })
     const container = document.body
     expect(container.textContent).not.toMatch(/en ligne|\d{2,}\s|%/)
-    expect(container.querySelector('img')).toBeNull()
+    // Seule image : le logo de la Fondation M au pied de page (fichier local, décoratif, F17) ; aucune photo.
+    expect(container.querySelectorAll('img:not(.brand-logo)')).toHaveLength(0)
+    expect([...container.querySelectorAll('img.brand-logo')].map((img) => [img.getAttribute('alt'), img.getAttribute('src')?.endsWith('logo-fondation-blanc-160.png')])).toEqual([['', true]])
     const svgs = [...container.querySelectorAll('svg')]
     expect(svgs.length).toBeGreaterThan(0)
     for (const svg of svgs) expect(svg).toHaveAttribute('aria-hidden', 'true')
